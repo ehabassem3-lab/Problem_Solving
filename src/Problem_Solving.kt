@@ -1,4 +1,5 @@
 import java.util.Locale.getDefault
+import kotlin.math.abs
 
 
 fun main() {
@@ -1000,23 +1001,29 @@ fun letterCombinations(digits: String): List<String> {
 
         return compination
 }
+
 fun fourSumClosest(nums: IntArray, target: Int): Int {
-    if (nums.size <= 1) return  0
-    var eachNumber = 0
-    val sumsList  = mutableListOf<Int>()
-    val windows: List<List<Int>> = nums.toList().windowed(4)
+    require(nums.size >= 4) { "Need at least 4 numbers" }
 
-    for (i in 0 until windows.size){
-        sumsList.add(eachNumber)
-        eachNumber = 0
-        for (j in 0 until  windows[i].size){
-            eachNumber += windows[i][j]
+    val a = nums.sortedArray()
+    var best = a[0].toLong() + a[1] + a[2] + a[3]
 
+    for (i in 0 until a.size - 3) {
+        for (j in i + 1 until a.size - 2) {
+            var left = j + 1
+            var right = a.lastIndex
+
+            while (left < right) {
+                val sum = a[i].toLong() + a[j] + a[left] + a[right]
+                if (abs(sum - target) < abs(best - target)) best = sum
+
+                when {
+                    sum < target -> left++
+                    sum > target -> right--
+                    else -> return target
+                }
+            }
         }
     }
-//
-
-    return  closestNumber(sumsList,target)
-
+    return best.toInt()
 }
-
