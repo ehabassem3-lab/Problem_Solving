@@ -12,7 +12,9 @@ fun main() {
 //    addTwoNumbers(buildList(intArrayOf(2,4,3)) , buildList(intArrayOf(5,6,4)))
 //    println(maxProfit(intArrayOf(2,8,4,10,6),20))
 //    println(romanToInt("III"))
-    println(fourSumClosest(intArrayOf(2,2,2,2,2) , 8))
+
+
+
 
 }
 
@@ -370,7 +372,7 @@ object AffineCipher {
         25 to 'z'
     )
     fun gcd(a: Int, b: Int): Int {
-        return if (b == 0) kotlin.math.abs(a) else gcd(b, a % b)
+        return if (b == 0) abs(a) else gcd(b, a % b)
     }
     fun isCoprime(a: Int, b: Int): Boolean {
         return gcd(a, b) == 1
@@ -1027,3 +1029,42 @@ fun fourSumClosest(nums: IntArray, target: Int): Int {
     }
     return best.toInt()
 }
+
+fun RemoveNthNodeFromEndOfList(head: Node<Int>?){
+
+    var current = head
+
+    while (current != null) {
+        println(current.data)
+        current = current.next
+    }
+}
+
+
+class Node<T>(
+    val data: T,
+    var next: Node<T>? = null
+)
+
+
+fun removeNthFromEnd(head: ListNode?, n: Int): ListNode? {
+       val dummy  = ListNode(0)
+      dummy.next = head
+
+    var fast : ListNode? = dummy
+    var slow : ListNode? = dummy
+
+    repeat(n+1){
+        fast = fast?.next
+    }
+    while (fast != null){
+     fast = fast.next
+        slow = slow?.next
+    }
+    slow?.next = slow.next?.next
+
+    return  dummy.next
+}
+
+
+
